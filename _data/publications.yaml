@@ -1,5 +1,14 @@
 2026:
   - title: >
+      Targeted mutagenesis of specific genomic DNA sequences in animals for the in vivo generation of variant libraries
+    author: >
+      Julia Falo-Sanjuan, Yuliana Diaz-Tirado, Meghan A. Turner, Julian Davis, Claudia Medrano, Jenna Haines, Joey McKenna, Arman Karshenas, Michael B. Eisen, Hernan G. Garcia
+    journal: eLife
+    volume: e113106
+    links:
+      DOI: "https://doi.org/10.7554/eLife.113106"
+      PDF full text: "Falo-Sanjuan_2024.pdf"
+  - title: >
       Single-cell transcriptional dynamics in a living vertebrate
     author: >
       Elizabeth Eck, Bruno Moretti, Brandon H. Schlomann, Jordão Bragantini, Merlin Lange, Xiang Zhao, Shruthi VijayKumar, Guillaume Valentin, Cristina Loureiro, Pablo Perez Franco, Chloé Jollivet, Virginie Braman, Baldemar Motomochi, Loïc A. Royer, Andrew C. Oates, Hernan G. Garcia
@@ -126,15 +135,7 @@
     links: 
       DOI: "https://www.biorxiv.org/content/10.1101/2024.09.12.612587v1"
       PDF full text: "Schlomann2024.pdf"
-  - title: >
-      Targeted mutagenesis of specific genomic DNA sequences in animals for the in vivo generation of variant libraries 
-    author: >
-      Julia Falo-Sanjuan, Yuliana Diaz-Tirado, Meghan A. Turner, Julian Davis, Claudia Medrano, Jenna Haines, Joey McKenna, Arman Karshenas, Michael B. Eisen, Hernan G. Garcia
-    journal: preprint on bioRxiv
-    volume: 2024.06.10.598328
-    links: 
-      DOI: "https://doi.org/10.1101/2024.06.10.598328"
-      PDF full text: "Falo-Sanjuan_2024.pdf"
+
 2023: 
   - title: >
      Optogenetic control of YAP reveals a dynamic communication code for stem cell fate and proliferation
