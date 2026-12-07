@@ -24,7 +24,7 @@
     journal: preprint on bioRxiv
     volume: 2026.05.18.726006
     links:
-      DOI: "https://www.biorxiv.org/content/10.64898/2026.05.18.726006v1"
+      PDF full text: "Gokmen2026.pdf"
   - title: >
       Biological Processes as Exploratory Dynamics
     author: >
@@ -152,8 +152,8 @@
     journal: preprint on bioRxiv
     volume: 2023.08.09.552666
     links:
-      DOI:"https://doi.org/10.1101/2023.08.09.552666"
-      PDF:"Gabriella2023.pdf"
+      DOI: "https://doi.org/10.1101/2023.08.09.552666"
+      PDF full text: "Gabriella2023.pdf"
   - title: >
       A bistable autoregulatory module in the developing embryo commits cells to binary fates
     author: >
