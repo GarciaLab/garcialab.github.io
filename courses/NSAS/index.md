@@ -49,14 +49,17 @@ header_img: teaching.jpg
 <tr>
   <td>{{entry.date}}</td>
   <td>
+  {% if entry.topics.size > 0 %}
   <ul>
   {% for topic in entry.topics %}
   <li>
       {{topic}}</li>
   {% endfor %}
   </ul>
+  {% endif %}
   </td>
   <td>
+  {% if entry.materials.size > 0 %}
   <ul>
   {% for mat in entry.materials %}
   <li>
@@ -76,21 +79,22 @@ header_img: teaching.jpg
     {% endif %}  
   {% endfor %} 
   </ul>
+  {% endif %}
   </td>
  <td>
+  {% if entry.videos.size > 0 %}
   <ul>
   {% for video in entry.videos %}
   <li>
         <a href="{{video.link}}">{{video.name}}</a>{{topic}}</li>
   {% endfor %}
   </ul>
+  {% endif %}
   </td>
 
  
   </tr>
 {% assign no = no | plus: 1 %}
 {% endfor %}
-<tr>
-
-
-
+</table>
+</div>

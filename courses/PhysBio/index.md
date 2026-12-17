@@ -39,6 +39,7 @@ header_img: teaching.jpg
   <td>{{hw.title}}</td>
   <td> {{hw.due}} </td>
   <td>
+  {% if hw.materials.size > 0 %}
   <ul>
   {% for mat in hw.materials %}
   <li>
@@ -58,8 +59,10 @@ header_img: teaching.jpg
   {%endif%}
   {%endfor%}
   </ul>
+  {% endif %}
   </td>
   <td> 
+    {% if hw.solutions.size > 0 %}
     <ul>
     {% for sol in hw.solutions %}
     <li>
@@ -73,7 +76,9 @@ header_img: teaching.jpg
     {{sol.name}}</li>
     {%endif%}
     {% endfor %}
-    </ul></td>
+    </ul>
+    {% endif %}
+  </td>
 </tr>
 {%endfor%}
 </table>
@@ -93,6 +98,7 @@ header_img: teaching.jpg
   <td>{{hw.title}} </td>
   <td> {{hw.due}} </td>
   <td>
+  {% if hw.materials.size > 0 %}
   <ul>
   {% for mat in hw.materials %}
   <li>
@@ -112,8 +118,10 @@ header_img: teaching.jpg
   {%endif%}
   {%endfor%}
   </ul>
+  {% endif %}
   </td>
   <td> 
+    {% if hw.solutions.size > 0 %}
     <ul>
     {% for sol in hw.solutions %}
     <li>
@@ -127,7 +135,9 @@ header_img: teaching.jpg
     {{sol.name}}</li>
     {%endif%}
     {% endfor %}
-    </ul></td>
+    </ul>
+    {% endif %}
+  </td>
 </tr>
 {%endfor%}
 </table>
@@ -147,6 +157,7 @@ header_img: teaching.jpg
   <td>{{hw.title}}</td>
   <td> {{hw.due}} </td>
   <td>
+  {% if hw.materials.size > 0 %}
   <ul>
   {% for mat in hw.materials %}
   <li>
@@ -166,8 +177,10 @@ header_img: teaching.jpg
   {%endif%}
   {%endfor%}
   </ul>
+  {% endif %}
   </td>
   <td> 
+    {% if hw.solutions.size > 0 %}
     <ul>
     {% for sol in hw.solutions %}
     <li>
@@ -181,7 +194,9 @@ header_img: teaching.jpg
     {{sol.name}}</li>
     {%endif%}
     {% endfor %}
-    </ul></td>
+    </ul>
+    {% endif %}
+  </td>
 
 </tr>
 {%endfor%}

@@ -87,15 +87,18 @@ header_img: teaching.jpg
   <td>{{no}}</td>
   <td>{{entry.date}}</td>
   <td>
+  {% if entry.topics.size > 0 %}
   <ul>
   {% for topic in entry.topics %}
   <li>
       {{topic}}</li>
   {% endfor %}
   </ul>
+  {% endif %}
   </td>
   <td>{{entry.assignment_due | escape}}</td>
   <td>
+  {% if entry.materials.size > 0 %}
   <ul>
   {% for mat in entry.materials %}
   <li>
@@ -115,8 +118,10 @@ header_img: teaching.jpg
     {% endif %}
   {% endfor %}
   </ul>
+  {% endif %}
   </td>
   <td>
+  {% if entry.discussion.size > 0 %}
   <ul>
   {% for disc in entry.discussion %}
   <li>
@@ -133,14 +138,17 @@ header_img: teaching.jpg
     {% endif %}
   {% endfor %}
   </ul>
+  {% endif %}
   </td>
   <td>
+  {% if entry.videos.size > 0 %}
   <ul>
   {% for video in entry.videos %}
   <li>
         <a href="{{video.link}}">{{video.name}}</a>{{topic}}</li>
   {% endfor %}
   </ul>
+  {% endif %}
   </td>
 
 
@@ -164,6 +172,7 @@ header_img: teaching.jpg
   <td>{%if hw.link %}<a href="{{site.baseurl}}/courses/{{page.course_id}}/{{page.year}}/hw/{{hw.link}}">{{hw.title}}</a>{%else %}{{hw.title}}{%endif%}</td>
   <td> {{hw.due}} </td>
   <td>
+  {% if hw.materials.size > 0 %}
   <ul>
   {% for mat in hw.materials %}
   <li>
@@ -183,8 +192,10 @@ header_img: teaching.jpg
   {%endif%}
   {%endfor%}
   </ul>
+  {% endif %}
   </td>
   <td>
+    {% if hw.solutions.size > 0 %}
     <ul>
     {% for sol in hw.solutions %}
     <li>
@@ -198,7 +209,9 @@ header_img: teaching.jpg
     {{sol.name}}</li>
     {%endif%}
     {% endfor %}
-    </ul></td>
+    </ul>
+    {% endif %}
+  </td>
 
 </tr>
 {%endfor%}

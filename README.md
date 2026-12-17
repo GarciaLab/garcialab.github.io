@@ -10,7 +10,7 @@ disk, including uncommitted edits. Nothing is pushed to GitHub.
 ```sh
 ./scripts/site serve  # Preview at http://127.0.0.1:4000/ with automatic reload
 ./scripts/site build  # Build once into the ignored _site/ directory
-./scripts/site check  # Rebuild and check the seven main pages
+./scripts/site check  # Rebuild and check the main pages and course markup
 ```
 
 Use `serve` while editing. Stop it with Ctrl+C before running a separate build
@@ -18,11 +18,13 @@ or check. Restart it after changing either configuration file. The preview
 omits Siteimprove analytics. Embedded videos, maps and fonts still use the
 network. Never edit generated files in `_site/`.
 
-`check` looks for missing local files, including case mismatches, broken
-navigation, missing page titles, headings, language, skip links, image alt
-attributes, iframe titles and the Berkeley accessibility link. Failures return a nonzero
-exit code. It does not review external links, PDF contents or the quality of
-image descriptions.
+On the seven main pages, `check` looks for missing local files, filename
+case mismatches and broken navigation. It checks for page titles, headings,
+language, skip links, image alt attributes, iframe titles and the Berkeley
+accessibility link. On course pages, it flags lists without items and table
+rows without cells.
+Failures return a nonzero exit code. It does not review external links, PDF
+contents or the quality of image descriptions.
 
 Before publishing, try the menu and skip link with Tab, Enter and Escape,
 check a narrow screen, and open any page or download you changed. Review

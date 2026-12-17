@@ -1,4 +1,4 @@
-"""Check the main pages of an existing Jekyll build without network access."""
+"""Check the main pages and course markup of a Jekyll build offline."""
 
 import posixpath
 import re
@@ -22,6 +22,31 @@ def local_path(url):
     if parts.hostname not in (None, "garcialab.berkeley.edu", "localhost", "127.0.0.1"):
         return None
     return posixpath.normpath("/" + unquote(parts.path)).lstrip("/") or "index.html"
+
+
+class CoursePage(HTMLParser):
+    """Lists need items and rows need cells, even when course data is sparse."""
+
+    required = {"ul": {"li"}, "ol": {"li"}, "tr": {"td", "th"}}
+
+    def __init__(self):
+        super().__init__()
+        self.containers = []
+        self.errors = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.containers:
+            parent, line, _ = self.containers[-1]
+            if tag in self.required[parent]:
+                self.containers[-1] = (parent, line, True)
+        if tag in self.required:
+            self.containers.append((tag, self.getpos()[0], False))
+
+    def handle_endtag(self, tag):
+        if self.containers and self.containers[-1][0] == tag:
+            _, line, has_child = self.containers.pop()
+            if not has_child:
+                self.errors.append(f"line {line}: empty <{tag}>")
 
 
 class Page(HTMLParser):
@@ -101,9 +126,19 @@ def main():
                 continue
             errors.append(f"{name}: missing local file {target}")
 
+    courses = sorted((SITE / "courses").rglob("index.html"))
+    if not courses:
+        errors.append("No course pages found")
+    for path in courses:
+        course = CoursePage()
+        course.feed(path.read_text(encoding="utf-8"))
+        course.close()
+        errors.extend(f"{path.relative_to(SITE)}: {error}" for error in course.errors)
+
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"Checked {len(PAGES)} main pages for local links, assets and accessibility basics.")
+    print(f"Checked {len(courses)} course pages for empty lists and table rows.")
 
 
 if __name__ == "__main__":
