@@ -83,7 +83,13 @@ header_img: teaching.jpg
   <ul>
   {% for video in entry.videos %}
   <li>
-        <a href="{{video.link}}">{{video.name}}</a>{{topic}}</li>
+    {% assign video_url = video.link | strip %}
+    {% if video_url != empty %}
+      <a href="{{video_url}}">{{video.name}}</a>
+    {% else %}
+      {{video.name}}
+    {% endif %}
+  </li>
   {% endfor %}
   </ul>
   {% endif %}

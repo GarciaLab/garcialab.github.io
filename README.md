@@ -21,8 +21,8 @@ network. Never edit generated files in `_site/`.
 On the seven main pages, `check` looks for missing local files, filename
 case mismatches and broken navigation. It checks for page titles, headings,
 language, skip links, image alt attributes, iframe titles and the Berkeley
-accessibility link. On course pages, it flags lists without items and table
-rows without cells.
+accessibility link. On course pages, it flags nested links, lists without
+items and table rows without cells.
 Failures return a nonzero exit code. It does not review external links, PDF
 contents or the quality of image descriptions.
 

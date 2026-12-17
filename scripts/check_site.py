@@ -25,16 +25,21 @@ def local_path(url):
 
 
 class CoursePage(HTMLParser):
-    """Lists need items and rows need cells, even when course data is sparse."""
+    """Check course lists, table rows and links before browsers repair invalid markup."""
 
     required = {"ul": {"li"}, "ol": {"li"}, "tr": {"td", "th"}}
 
     def __init__(self):
         super().__init__()
         self.containers = []
+        self.in_anchor = False
         self.errors = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            if self.in_anchor:
+                self.errors.append(f"line {self.getpos()[0]}: nested <a> element")
+            self.in_anchor = True
         if self.containers:
             parent, line, _ = self.containers[-1]
             if tag in self.required[parent]:
@@ -43,6 +48,8 @@ class CoursePage(HTMLParser):
             self.containers.append((tag, self.getpos()[0], False))
 
     def handle_endtag(self, tag):
+        if tag == "a":
+            self.in_anchor = False
         if self.containers and self.containers[-1][0] == tag:
             _, line, has_child = self.containers.pop()
             if not has_child:
@@ -138,7 +145,7 @@ def main():
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"Checked {len(PAGES)} main pages for local links, assets and accessibility basics.")
-    print(f"Checked {len(courses)} course pages for empty lists and table rows.")
+    print(f"Checked {len(courses)} course pages for nested links, empty lists and empty table rows.")
 
 
 if __name__ == "__main__":
