@@ -2,6 +2,44 @@
 
 Welcome to the GitHub Repository for the Garcia Lab website!
 
+## Preview and check changes locally
+
+Run these commands from the repository root. They use the current files on
+disk, including uncommitted edits. Nothing is pushed to GitHub.
+
+```sh
+./scripts/site serve  # Preview at http://127.0.0.1:4000/ with automatic reload
+./scripts/site build  # Build once into the ignored _site/ directory
+./scripts/site check  # Rebuild and check the seven main pages
+```
+
+Use `serve` while editing. Stop it with Ctrl+C before running a separate build
+or check. Restart it after changing either configuration file. The preview
+omits Siteimprove analytics. Embedded videos, maps and fonts still use the
+network. Never edit generated files in `_site/`.
+
+`check` looks for missing local files, including case mismatches, broken
+navigation, missing page titles, headings, language, skip links, image alt
+attributes, iframe titles and the Berkeley accessibility link. Failures return a nonzero
+exit code. It does not review external links, PDF contents or the quality of
+image descriptions.
+
+Before publishing, try the menu and skip link with Tab, Enter and Escape,
+check a narrow screen, and open any page or download you changed. Review
+[Siteimprove](https://dap.berkeley.edu/siteimprove-0) and follow Berkeley's
+[website requirements](https://dap.berkeley.edu/websites/website-requirements).
+
+### First-time setup on macOS
+
+The script uses the lab Ruby environment at `~/.local/share/garcialab-ruby`
+when present. Otherwise use Ruby 3.3 or 3.4 on your PATH, install Bundler
+and the locked gems with the commands below, and use Python 3.8+ for
+`check`. The current lockfile targets macOS.
+
+```sh
+gem install bundler -v 4.0.11
+bundle install
+```
 
 ## Directory Structure
 This repository obviously has a lot of directories and files, but you don't have 
@@ -68,7 +106,9 @@ git push origin master
 To maintain the integrity of the website:
 - 🚫 **Direct commits to `master` are blocked** except for approved maintainers.
 - ✅ **All changes must go through a PR and be approved before merging.**
-- 🛠️ **PR previews are automatically deployed** for testing before merging.
+- **Verify changes locally before merging.** The current PR preview workflow
+  copies `master` and writes a placeholder homepage, so its link cannot
+  verify the proposed edits.
 
 ---
 

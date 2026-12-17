@@ -5,8 +5,67 @@ baseurl: ""  # Will be overridden dynamically for PR previews
 url: "https://garcialab.berkeley.edu"  # Ensure this is set correctly
 
 # Build settings
-# Retired test preview; retain source assets for the collage script.
-exclude: [previews/pr-6]
+# Keep these sources in GitHub and omit them from the generated website.
+exclude:
+  - previews/pr-6
+  - scripts
+  - gemfile
+
+  # Collage exports, stock images and unused header animations.
+  - outputs
+  - images/@stock
+  - images/headers/bicoid.gif
+  - images/headers/krnbms2.gif
+
+  # Identical homework files remain available in courses/mcb137/2020/hw/.
+  - courses/mcb137/2021/hw/MCB137+237-HW1-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW2-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW3-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW4-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW5-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW6-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW7-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW8-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW9-2020.pdf
+  - courses/mcb137/2021/hw/MCB137+237-HW10-2020.pdf
+
+  # Identical lecture notes remain in 2022. Keep the two distinct 2024 notes.
+  - courses/mcb137/2024/lecture_notes/lec1.pdf
+  - courses/mcb137/2024/lecture_notes/lec2.pdf
+  - courses/mcb137/2024/lecture_notes/lec3.pdf
+  - courses/mcb137/2024/lecture_notes/lec04.pdf
+  - courses/mcb137/2024/lecture_notes/lec07.pdf
+  - courses/mcb137/2024/lecture_notes/lec08.pdf
+  - courses/mcb137/2024/lecture_notes/lec12.pdf
+  - courses/mcb137/2024/lecture_notes/lec13.pdf
+  - courses/mcb137/2024/lecture_notes/lec17.pdf
+  - courses/mcb137/2024/lecture_notes/lec18.pdf
+  - courses/mcb137/2024/lecture_notes/lec20.pdf
+  - courses/mcb137/2024/lecture_notes/lec21_1.pdf
+  - courses/mcb137/2024/lecture_notes/lec21_2.pdf
+  - courses/mcb137/2024/lecture_notes/lec21_3.pdf
+  - courses/mcb137/2024/lecture_notes/lec22.pdf
+  - courses/mcb137/2024/lecture_notes/lec24.pdf
+
+  # Archived publication PDFs. Remove an entry here before linking it again.
+  - publications/Alamos2020.pdf
+  - publications/Augusto2023.pdf
+  - publications/Belliveau2020.pdf
+  - publications/Berrocal2018.pdf
+  - publications/Brewster2014NatMethodsCommentary.pdf
+  - publications/Child2020.pdf
+  - publications/Eason2020.pdf
+  - publications/Eck-et-al-2024.pdf
+  - publications/Falo-Sanjuan_2024.pdf
+  - publications/Gonzalez-Grandio2021.pdf
+  - publications/KhalilCollins2010NatRevGeneCommentary.pdf
+  - publications/Kong2023.pdf
+  - publications/Lammers2022.pdf
+  - publications/Liu2020.pdf
+  - publications/Meyer2022.pdf
+  - publications/Zhao2022.pdf
+  - publications/Zhao2022(2).pdf
+
 markdown: kramdown
 paginate: 3
 paginate_path: "blog/page:num"
@@ -42,6 +101,4 @@ contact:
       Berkeley, CA 94720-3200<br/>
     email: "hggarcia@berkeley.edu"
     phone: 510-664-7847
-
-plugins: [jekyll-paginate, jekyll]
 

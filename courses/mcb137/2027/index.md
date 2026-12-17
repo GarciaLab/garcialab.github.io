@@ -11,7 +11,7 @@ header_img: teaching.jpg
 
 
 <style>
-.parallax:has(+ .full .course-2027) .modSectionHeader.big h2,
+.parallax:has(+ .full .course-2027) .modSectionHeader.big h1,
 .parallax:has(+ .full .course-2027) .modSectionHeader.big h3 {
   font-size: 4rem;
   font-weight: bold;
@@ -22,7 +22,7 @@ header_img: teaching.jpg
 .parallax:has(+ .full .course-2027) .special-title { margin-bottom: 12px; }
 .parallax:has(+ .full .course-2027) .modSectionHeader.big h3 { text-transform: uppercase; }
 @media (max-width: 768px) {
-  .parallax:has(+ .full .course-2027) .modSectionHeader.big h2,
+  .parallax:has(+ .full .course-2027) .modSectionHeader.big h1,
   .parallax:has(+ .full .course-2027) .modSectionHeader.big h3 { font-size: 2rem; }
 }
 .full > .row:has(> .course-2027) { margin-top: 0 !important; }

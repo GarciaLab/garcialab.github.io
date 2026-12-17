@@ -1,0 +1,11 @@
+{% for link in include.entry.links %}
+  {% assign url = link[1] | strip %}
+  {% unless url contains '://' %}
+    {% assign url = url | prepend: '/publications/' | prepend: site.baseurl %}
+  {% endunless %}
+  {% if link[0] == 'DOI' %}
+    DOI: <a href="{{ url | escape }}">{{ link[1] }}</a> |
+  {% else %}
+    <a href="{{ url | escape }}" aria-label="{{ link[0] | escape }} — {{ include.entry.title | strip_html | strip | escape }}">{{ link[0] }}</a> |
+  {% endif %}
+{% endfor %}

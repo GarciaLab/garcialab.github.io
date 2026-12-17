@@ -7,7 +7,7 @@ term: summer
 year: 2024
 header_img: teaching.jpg
 ---
-{% assign data_file = site.data.courses.MBLPhysiology.2024 %}
+{% assign data_file = site.data.courses.MBLPhysiology['2024'] %}
 
 
 <div class='full'>

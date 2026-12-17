@@ -1,5 +1,9 @@
 Lighting Up the Central Dogma in Embryonic Development:
   image: central_dogma_flies.png
+  image_alt: >-
+    In a fruit fly cell, transcription factors bind DNA and RNA polymerases make
+    RNA. We track single-cell transcription, transcriptional bursts, transcription
+    factor concentrations and DNA binding.
   people:
     - name: Simon Alamos
     - name: Augusto Berrocal 
@@ -101,6 +105,9 @@ Lighting Up the Central Dogma in Embryonic Development:
 
 Lighting Up The Central Dogma Beyond Flies:
   image: lighting_up_beyond_flies.png
+  image_alt: >-
+    Microscopy reveals sites of RNA production in a tobacco leaf cell, a
+    developing zebrafish over 25 minutes and a C. elegans embryo.
   description: > 
         Although we develop much of our technology in the context of the
         fruit fly embryo, we are implementing these tools in other
@@ -138,6 +145,9 @@ Physical Biology of Living Embryos:
         Bending nature to understand it: Using synthetic biology to derive
         governing equations of transcriptional control in development
       image: bending_enhancers.png
+      image_alt: >-
+        One, two and three activator binding sites on DNA allow two, four and
+        eight distinct combinations of occupied and empty sites, respectively.
       image_desc: >
         Multiplicity of promoter occupancy states for one, two, and three TF
         binding site architectures.
@@ -162,6 +172,9 @@ Physical Biology of Living Embryos:
           link: "https://doi.org/10.1101/2021.07.28.454075"
     - title: Regulation of DNA accessibility 
       image: zelda_accessibility.png
+      image_alt: >-
+        DNA partially unwraps from a nucleosome, exposing a site where the
+        transcription factor Zelda can bind.
       desc: > 
         Access to DNA constitutes an important regulatory layer in eukaryotic
         gene regulation. With our ability to resolve transcription in time
@@ -176,6 +189,10 @@ Physical Biology of Living Embryos:
           link: "https://elifesciences.org/articles/56429"
     - title: Anatomy of a transcriptional burst
       image: burst_anatomy.png
+      image_alt: >-
+        A proposed sequence for a transcriptional burst starts with histone
+        modifications, followed by pioneer factor binding, activator binding
+        and RNA polymerase II loading.
       desc: > 
         Transcriptional bursting seems to be more the rule than the exception
         throughout biology. Yet, while we have uncovered which bursting

@@ -1,19 +1,18 @@
 <div class='contain-to-grid sticky'>
-  <nav class='top-bar' data-options='sticky_on: large' data-topbar=''>
+  <nav class='top-bar' aria-label="Main" data-options='sticky_on: large' data-topbar=''>
     <ul class='title-area'>
       <li class='name'>
-        <h4>
+        <p>
           <a href='{{site.baseurl}}/index.html'>
-            <img alt="" src="{{site.baseurl}}/images/hg_logo.png" style="
-            max-width: 200px;"><br/>
+            <img alt="Garcia Lab home" src="{{site.baseurl}}/images/hg_logo.png" style="max-width: 200px;">
           </a>
-        </h4>
+        </p>
       </li>
       <li class='toggle-topbar menu-icon'>
-        <a href='#'>Menu</a>
+        <button type="button" aria-controls="site-menu" aria-expanded="false">Menu</button>
       </li>
     </ul>
-    <section class='top-bar-section'>
+    <section class='top-bar-section' id="site-menu">
       <ul class="right">
         {% for item in site.data.nav %}
           {% if item.section_id == page.section_id %}

@@ -15,13 +15,13 @@ thumb_img: summary.png
 </div>
 
 <div class='full' style="width: 100%; margin-right: auto; margin-top:-50px;">
-    <div class='row'>
+    <div class='row home-links'>
         <div class='mod modGallery'>
             <ul class='gallery' style="display: flex; flex-wrap: wrap; justify-content: center; padding: 0; list-style: none;">
                 {% for cat in site.data.index %}
                 <li style="padding: 15px; text-align: center; flex: 1 1 calc(20% - 30px); max-width: calc(20% - 30px); box-sizing: border-box; position: relative;">
                     <h3 class='banner'>{{ cat.name }}</h3>
-                    <a href='{{ site.baseurl }}/{{ cat.link }}' style="display: block; position: relative; overflow: hidden;">
+                    <a href='{{ site.baseurl }}/{{ cat.link }}' aria-label="{{ cat.name | escape }} — {{ cat.description | escape }}" style="display: block; position: relative; overflow: hidden;">
                         <!-- Thumbnail Image -->
                         <img alt="" src="{{ site.baseurl }}/images/{{ cat.image }}" 
                              style="width: 100%; height: 150px; object-fit: cover; border: 1px solid #000; border-radius: 5px;" />
@@ -38,7 +38,6 @@ thumb_img: summary.png
                             align-items: center; 
                             justify-content: center; 
                             text-align: center; 
-                            opacity: 0; 
                             transition: opacity 0.3s ease-in-out;
                             border-radius: 5px;
                             pointer-events: none;">
@@ -73,19 +72,28 @@ thumb_img: summary.png
 <div class='four spacing'></div>
 
 <style>
-/* Ensure the overlay appears on hover */
-a:hover .overlay {
-    opacity: 1;
+@media (max-width: 1150px) {
+    .row .row.home-links {
+        margin-inline: 0;
+        padding-inline: 15px;
+    }
 }
-
-@media (max-width: 768px) {
+@media (max-width: 960px) {
     .gallery li {
-        flex: 1 1 calc(50% - 30px) !important;
-        max-width: calc(50% - 30px) !important;
+        flex: 1 1 50% !important;
+        max-width: 50% !important;
+        padding: 8px !important;
+        overflow-wrap: anywhere;
     }
     .half {
         width: 90% !important;
         min-width: 90% !important;
+    }
+}
+@media (max-width: 360px) {
+    .gallery li {
+        flex-basis: 100% !important;
+        max-width: 100% !important;
     }
 }
 </style>

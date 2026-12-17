@@ -1,0 +1,7 @@
+# Used only by scripts/site. Keep preview traffic out of campus analytics.
+local_preview: true
+url: "http://127.0.0.1:4000"
+sass:
+  # Foundation uses legacy Sass syntax. Still show build errors.
+  quiet_deps: true
+  silence_deprecations: [import]

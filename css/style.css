@@ -608,14 +608,43 @@ ol li:before{
 }
 /*some basic settings */
 a {
-  color: #38ad3b;
+  color: #207426;
   -moz-transition-duration: 0.3s;
   -o-transition-duration: 0.3s;
   -webkit-transition-duration: 0.3s;
   transition-duration: 0.3s;
 }
-a:hover {
-  color: #999;
+a:hover, a:focus {
+  color: #154f1a;
+}
+#main a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: white;
+  transform: translateY(-150%);
+  transition: none;
+}
+.skip-link:focus {
+  transform: none;
+}
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #00598c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px white;
+}
+nav a:focus-visible, nav button:focus-visible {
+  outline-offset: -4px;
+}
+html {
+  scroll-padding-top: 100px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -824,9 +853,43 @@ ul.shortcode-list i {
 .top-bar {
   z-index: 100;
 }
-.top-bar .title-area .name h1 a {
-  font-size: 2.57143rem;
-  color: #333;
+.top-bar .name p a {
+  width: auto;
+}
+.top-bar .toggle-topbar button {
+  display: block;
+  margin: 0;
+  border: 0;
+  padding: 0 16px;
+  line-height: 44px;
+  top: -6px;
+  background: white;
+  color: #505050;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+@media (max-width: 959px) {
+  .top-bar .name p a {
+    width: calc(100% - 80px);
+  }
+  .top-bar:not(.expanded) .top-bar-section {
+    visibility: hidden;
+  }
+  .top-bar.expanded .top-bar-section {
+    background: white;
+  }
+  .top-bar.expanded {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+}
+@media (min-width: 960px) and (max-width: 1050px) {
+  .contain-to-grid .top-bar .top-bar-section li:not(.has-form) a:not(.button) {
+    padding: 0 12px;
+    height: 100px;
+    line-height: 100px;
+  }
 }
 
 .contain-to-grid {
@@ -1139,6 +1202,7 @@ form input.error, form textarea.error {
 #footer {
   background: #222;
   color: #999;
+  padding: 4rem 0;
 }
 #footer h1 {
   margin-bottom: 25px;
@@ -1165,7 +1229,9 @@ form input.error, form textarea.error {
   font-size: 0.875rem;
 }
 #footer .internal-link a {
-  color: #999;
+  margin: 0 0.75rem;
+  color: #ccc;
+  text-decoration: underline;
 }
 #footer .internal-link a:hover {
   color: #eee;
@@ -2942,13 +3008,13 @@ form input.error, form textarea.error {
   margin-bottom: 0.5rem;
 }
 .modGallery .gallery-nav li a {
-  color: #999;
+  color: #555;
 }
 .modGallery .gallery-nav li.current {
   border: 1px solid #38ad3b;
 }
 .modGallery .gallery-nav li.current a {
-  color: #38ad3b;
+  color: #207426;
 }
 .modGallery ul.gallery img {
   object-fit: cover;
@@ -3003,17 +3069,18 @@ form input.error, form textarea.error {
   color: #fff;
   font-size: 0.875rem;
 }
-.modGallery ul.gallery li a:hover .overlay {
+.modGallery ul.gallery li a:hover .overlay,
+.modGallery ul.gallery li a:focus-visible .overlay {
   opacity: 1;
 }
-.modGallery ul.gallery li a:hover .overlay .thumb-info {
+.modGallery ul.gallery li a:hover .overlay .thumb-info,
+.modGallery ul.gallery li a:focus-visible .overlay .thumb-info {
   -moz-transition-duration: 0.4s;
   -o-transition-duration: 0.4s;
   -webkit-transition-duration: 0.4s;
   transition-duration: 0.4s;
   position: relative;
-  top: 50%;
-  margin-top: -26px;
+  top: 0;
   opacity: 1;
 }
 .modGallery ul.gallery li a:hover img {
@@ -3275,11 +3342,11 @@ body {
 .modPriceBox:hover {
   background-color: rgba(255, 255, 255, 0.7);
 }
-.modSectionHeader .special-title h2 {
+.modSectionHeader .special-title h1 {
   text-transform: uppercase;
   display: inline-block;
 }
-.modSectionHeader .special-title h2::after {
+.modSectionHeader .special-title h1::after {
   content: "";
   width: 66%;
   margin: 0 auto;
@@ -3288,7 +3355,7 @@ body {
   display: block;
 }
 
-.modSectionHeader.big h2 {
+.modSectionHeader.big h1 {
   font-size: 4rem;
 }
 .modSectionHeader.big h3 {
@@ -3296,11 +3363,11 @@ body {
   letter-spacing: 3px;
 }
 
-.modSectionHeader.alt h2 {
+.modSectionHeader.alt h1 {
   font-size: 1.5rem;
   letter-spacing: 4px;
 }
-.modSectionHeader.alt h2::after {
+.modSectionHeader.alt h1::after {
   content: "";
   width: 50px;
   margin: 8px auto 20px;
@@ -3783,7 +3850,7 @@ body {
     font-size: 3.42857rem;
   }
 
-  .modSectionHeader.big h2 {
+  .modSectionHeader.big h1 {
     font-size: 3rem;
   }
 
@@ -3855,7 +3922,7 @@ body {
     font-size: 10px;
   }
 
-  .modSectionHeader.big h2 {
+  .modSectionHeader.big h1 {
     font-size: 2rem;
   }
 
@@ -3874,7 +3941,7 @@ body {
     color: CanvasText !important;
   }
 
-  .people-hero .modSectionHeader h2,
+  .people-hero .modSectionHeader h1,
   .people-section,
   .people-section h2,
   .people-section p,

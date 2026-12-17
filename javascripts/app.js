@@ -34,6 +34,22 @@ jQuery(document).ready(function() {
 
 jQuery(document).foundation();
 
+// Foundation toggles .expanded on click and can also close the menu on resize.
+const topBar = document.querySelector('nav.top-bar');
+const menuButton = document.querySelector('.toggle-topbar button');
+if (topBar && menuButton) {
+  new MutationObserver(function () {
+    menuButton.setAttribute('aria-expanded', topBar.classList.contains('expanded'));
+  }).observe(topBar, { attributes: true, attributeFilter: ['class'] });
+
+  topBar.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && topBar.classList.contains('expanded')) {
+      menuButton.click();
+      menuButton.focus();
+    }
+  });
+}
+
 
 (function($) {
   "use strict";

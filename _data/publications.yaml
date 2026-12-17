@@ -451,7 +451,7 @@
     journal: preprint on bioRxiv
     links:
       DOI: 'https://doi.org/10.1101/326140'
-      PDF full text: "Bordreau2018.pdf"
+      PDF full text: "Boudreau2018.pdf"
 
   - title: >
       LlamaTags: A versatile tool to image transcription factor 
@@ -464,7 +464,7 @@
     issue: '(1)' 
     links:
       PDF full text: Bothma2018.pdf
-      SI Movies: "Bothma2018.avi"
+      Supplementary videos (PubMed Central): "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003873/#SD13"
     commentary: 
       - title: >
           Ready, Set, Glow
@@ -502,7 +502,7 @@
     links:
       PDF full text: Mir2017.pdf
       SI: Mir2017supp.pdf
-      Videos: Mir2017movies.zip
+      Supplementary videos (PubMed Central): "https://pmc.ncbi.nlm.nih.gov/articles/PMC5666676/#_adsm93_"
 
 2016:
   - title: "Using synthetic biology to make cells tomorrow's test tubes"

@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+
+# The lab's existing Conda installation keeps native gems in a separate directory.
+lab_ruby="$HOME/.local/share/garcialab-ruby"
+if [ -x "$lab_ruby/bin/ruby" ]; then
+  export GEM_HOME="$lab_ruby/share/rubygems"
+  export PATH="$GEM_HOME/bin:$lab_ruby/bin:$PATH"
+fi
+
+command=${1:-serve}
+case "$command" in
+  build|check|serve) ;;
+  *) echo "Usage: $0 [build|check|serve]" >&2; exit 2 ;;
+esac
+
+if ! ruby -e 'exit(Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.3"))' 2>/dev/null; then
+  echo "Use Ruby 3.3 or newer with Bundler 4. See README.md for setup." >&2
+  exit 1
+fi
+
+# Keep the lockfile and the repository's tracked Jekyll cache unchanged.
+export BUNDLE_FROZEN=true
+set -- --config _config.yml,_config.local.yml --disable-disk-cache
+case "$command" in
+  serve) exec bundle exec jekyll serve "$@" --host 127.0.0.1 --livereload ;;
+  build) exec bundle exec jekyll build "$@" ;;
+  check)
+    bundle exec jekyll build "$@"
+    exec python3 scripts/check_site.py
+    ;;
+esac

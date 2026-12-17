@@ -22,23 +22,27 @@ header_img: publications.gif
       {% for talk in year[1] %}
         <div class='talk-item' style="display: flex; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc;">
           <!-- Thumbnail -->
-          <div class='talk-thumbnail' style="flex: 0 0 150px; margin-right: 15px;">
-            <a href="{{ talk.video_link }}" target="_blank">
-              {% if talk.thumbnail %}
-                <img src="{{ site.baseurl }}/talks/{{ talk.thumbnail }}" alt="Talk Thumbnail" style="width: 100%; height: auto; border-radius: 5px;">
-              {% elsif talk.video_link contains "youtube.com/watch?v=" %}
-                {% assign yt_id = talk.video_link | split: "?v=" | last %}
-                <img src="https://img.youtube.com/vi/{{ yt_id }}/hqdefault.jpg" alt="Talk Thumbnail" style="width: 100%; height: auto; border-radius: 5px;">
-              {% endif %}
-            </a>
+          <div class='talk-thumbnail' style="flex: 0 0 min(150px, 35%); margin-right: 15px;">
+            {% assign thumbnail = nil %}
+            {% if talk.thumbnail %}
+              {% assign thumbnail = talk.thumbnail | prepend: '/talks/' | prepend: site.baseurl %}
+            {% elsif talk.video_link contains "youtube.com/watch?v=" or talk.video_link contains "youtu.be/" %}
+              {% assign yt_id = talk.video_link | split: "?v=" | last | split: "/" | last | split: "?" | first | split: "&" | first %}
+              {% assign thumbnail = yt_id | prepend: 'https://img.youtube.com/vi/' | append: '/hqdefault.jpg' %}
+            {% endif %}
+            {% if thumbnail %}
+              <a href="{{ talk.video_link }}" target="_blank" rel="noopener">
+                <img src="{{ thumbnail }}" alt="Watch {{ talk.title | escape }}" style="width: 100%; height: auto; border-radius: 5px;">
+              </a>
+            {% endif %}
           </div>
           
           <!-- Talk Info -->
-          <div class='talk-info' style="flex: 1;">
+          <div class='talk-info' style="flex: 1; overflow-wrap: anywhere;">
             <h4 style="margin: 5px 0;">{{ talk.title }}</h4>
             <p style="margin: 2px 0;"><b>Date:</b> {{ talk.date }}</p>
             <p style="margin: 2px 0;"><b>Venue:</b> {{ talk.venue }}</p>
-            <p style="margin: 2px 0;"><b>Video:</b> <a href="{{ talk.video_link }}" target="_blank">Watch Here</a></p>
+            <p style="margin: 2px 0;"><b>Video:</b> <a href="{{ talk.video_link }}" target="_blank" rel="noopener" aria-label="Watch {{ talk.title | escape }}">Watch</a></p>
             <p style="margin: 2px 0;"> {{ talk.description }}</p>
           </div>
         </div>

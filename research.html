@@ -20,7 +20,7 @@ header_img: research.gif
   <!-- <div class='large-5 columns'> -->
     {% if project[1].image %}
     <center>
-    <img style="padding:10px; max-width: 90%;" src='{{site.baseurl}}/images/research_figs/{{project[1].image}}'>
+    <img style="padding:10px; max-width: 90%;" src='{{site.baseurl}}/images/research_figs/{{project[1].image}}' alt="{{ project[1].image_alt | escape }}">
     </center>
     {% endif %}
   <!-- </div> -->
@@ -38,15 +38,15 @@ header_img: research.gif
 
     {% if topic.image %}
     <center>
-    <img style="padding:10px; max-width: 90%;" src='{{site.baseurl}}/images/research_figs/{{topic.image}}'>
+    <img style="padding:10px; max-width: 90%;" src='{{site.baseurl}}/images/research_figs/{{topic.image}}' alt="{{ topic.image_alt | escape }}">
     <br/>
     {% if topic.image_desc %}
     <i style="width:80%;"><b>Image:</b> {{topic.image_desc}}</i>
     {%endif%}
     </center>
-    {% else if topic.video_url %}
+    {% elsif topic.video_url %}
     <center>
-      <iframe src="{{topic.video_url}}" width="640" height="380" allow="autoplay"></iframe> 
+      <iframe title="{{ topic.title | strip | escape }}" src="{{ topic.video_url | strip }}" width="640" height="380" style="max-width: 100%;" allow="autoplay"></iframe>
     <br/>
     {% if topic.video_desc %}
     <i style="width:80%;"><b>Video:</b> {{topic.video_desc}}</i>
