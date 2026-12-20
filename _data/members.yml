@@ -46,13 +46,6 @@
       PhD candidate, Integrative Biology, UC Berkeley<br/>
       BS Biological Sciences, Carnegie Mellon University
   email: cjennings
-- avatar: ElizaZilliaxBlodget.jpeg
-  name: Eliza Zilliax Blodget
-  caste: rotation
-  background: >
-      Rotation Student, Fall 2026 <br/>
-      BA Physics, University of Chicago
-  email: elizazb@berkeley.edu
 - avatar: EnzeCheng.jpg
   name: Enze Cheng
   caste: postdoc 
@@ -80,6 +73,13 @@
       Molecular & Cell Biology Graduate Student
       BS Molecular, Cell, & Developmental Biology, University of Washington Seattle
   email: aishahaley
+- avatar: HannahBoyd.jpg
+  name: Hannah Boyd
+  caste: rotation
+  background: >
+      Bioengineering Rotation Student <br/>
+      BS Chemical Engineering and Chemistry, University of Tennessee, Knoxville
+  email:
 - avatar: hernan.jpg
   name: Hernan G. Garcia 
   caste: pi

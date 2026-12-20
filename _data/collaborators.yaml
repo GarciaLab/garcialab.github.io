@@ -22,6 +22,11 @@
   caste: visitor
   position: Collaborator
   current: Caltech
+- name: Jordan Horowitz
+  avatar: JordanHorowitz.png
+  caste: visitor
+  position: Collaborator
+  current: University of Michigan
 # - name: Heinz Koeppl
 #   caste: visitor
 #   position: >
