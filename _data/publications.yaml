@@ -1,4 +1,13 @@
 2026:
+  - title: >-
+      A model of transcriptional bursting dynamics based on coupling between chromatin and enhancer states
+    author: >-
+      Ofri Axelrod, Udi Binshtok, Liran Raanan Cohen, Brian Gebelein, Hernan G. Garcia, and David Sprinzak
+    journal: PNAS
+    volume: 123 (52), e2601367123
+    links:
+      DOI: "https://doi.org/10.1073/pnas.2601367123"
+      PDF full text: "Axelrod2026.pdf"
   - title: >
       Targeted mutagenesis of specific genomic DNA sequences in animals for the in vivo generation of variant libraries
     author: >
@@ -53,14 +62,6 @@
       DOI: "https://doi.org/10.1371/journal.pcbi.1014092"
       PDF full text: "Karshenas2024.pdf"
 2025:
-  - title: >
-      A model of transcriptional bursting dynamics based on coupling between chromatin and enhancer states
-    author: >
-      Ofri Axelrod, Udi Binshtok, Brian Gebelein, Hernan G. Garcia, David Sprinzak
-    journal: PNAS, in press
-    links:
-      DOI: https://doi.org/10.1101/2025.11.29.691276 
-      PDF full text: "Axelrod2025.pdf"
   - title: >
       Cell fate ratios are encoded by transcriptional dynamics in the Drosophila retina
     author: >

@@ -50,6 +50,7 @@ exclude:
   # Archived publication PDFs. Remove an entry here before linking it again.
   - publications/Alamos2020.pdf
   - publications/Augusto2023.pdf
+  - publications/Axelrod2025.pdf
   - publications/Belliveau2020.pdf
   - publications/Berrocal2018.pdf
   - publications/Brewster2014NatMethodsCommentary.pdf
